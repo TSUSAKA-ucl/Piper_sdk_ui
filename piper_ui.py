@@ -32,7 +32,8 @@ class MainWindow(QWidget):
         self.port_matches = []        # 存储查找到的端口信息，每个元素为 [端口名称, 端口号, 是否激活]
         self.piper = None             # piper 接口对象
         self.piper_interface_flag = {}# 每个端口对应的 piper 接口创建标志
-        self.password = None          # 密码
+        # self.password = None          # 密码
+        self.password = "OK"          # 密码
         self.enable_status_thread = None  # 关节使能状态线程
         self.Teach_pendant_stroke = 100   # 示教器行程
         self.start_button_pressed = False  # 信息读取开始标志
@@ -378,7 +379,8 @@ class MainWindow(QWidget):
         script_path = os.path.join(script_dir, 'find_all_can_port.sh')
         
         self.process = QProcess(self)
-        command_find = f"echo '{self.password}' | sudo -S sh {script_path}"
+        # command_find = f"echo '{self.password}' | sudo -S sh {script_path}"
+        command_find = f"sudo sh {script_path}"
         self.process.start('sh', ['-c', command_find])  # 通过 sudo 运行脚本
         
         def updateprint():
@@ -439,7 +441,8 @@ class MainWindow(QWidget):
                 self.port_matches[self.selected_port] = tuple(port_match)
                 port_text_local = f"{name_text}   Activated: {self.port_matches[self.selected_port][2]}"
                 self.port_combobox.setItemText(self.selected_port, port_text_local)
-            command = f"echo '{self.password}' | sudo -S sh {script_path} {name_text} {port_speed} {self.port_matches[self.selected_port][1]}"
+            # command = f"echo '{self.password}' | sudo -S sh {script_path} {name_text} {port_speed} {self.port_matches[self.selected_port][1]}"
+            command = f"sudo sh {script_path} {name_text} {port_speed} {self.port_matches[self.selected_port][1]}"
         else:
             self.text_edit.append("[Error]: Please select a port again.")
             return
@@ -456,7 +459,8 @@ class MainWindow(QWidget):
         script_dir = os.path.dirname(os.path.realpath(__file__))
         script_path = os.path.join(script_dir, 'find_all_can_port.sh')
         self.process_find = QProcess(self)
-        command_find = f"echo {self.password} | sudo -S sh {script_path}"
+        # command_find = f"echo {self.password} | sudo -S sh {script_path}"
+        command_find = f"sudo sh {script_path}"
         self.process_find.start('sh', ['-c', command_find])
         
         def updateprint():
